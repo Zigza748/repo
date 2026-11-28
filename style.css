@@ -703,3 +703,39 @@ body.moving-bg .section-white {
     background-position: 50% 50%;
   }
 }
+
+.comments-section {
+  margin-top: 36px;
+}
+
+.comments-section h3 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  color: var(--ink, #0d2b1d);
+}
+
+.comments-list {
+  display: grid;
+  gap: 14px;
+}
+
+.comment-card {
+  background: var(--cream, #f5f1e9);
+  border-left: 4px solid var(--deep-green, #034d28);
+  padding: 16px 20px;
+  border-radius: 4px;
+}
+
+.comment-author {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink, #0d2b1d);
+  margin-bottom: 6px;
+}
+
+.comment-text {
+  font-size: 0.92rem;
+  color: var(--muted, #1b4d3e);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
