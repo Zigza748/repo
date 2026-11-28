@@ -669,3 +669,37 @@ body,
     min-height: auto;
   }
 }
+
+
+@keyframes gentle-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+body.moving-bg,
+body.moving-bg .section-pattern,
+body.moving-bg .section-light,
+body.moving-bg .section-tint,
+body.moving-bg .section-white {
+  background: linear-gradient(120deg, #faf8f2, #f3efe4, #ebe6d8, #f4f2ec);
+  background-size: 300% 300%;
+  animation: gentle-drift 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.moving-bg,
+  body.moving-bg .section-pattern,
+  body.moving-bg .section-light,
+  body.moving-bg .section-tint,
+  body.moving-bg .section-white {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
