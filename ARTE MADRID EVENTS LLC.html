@@ -241,10 +241,31 @@
         </div>
       </section>
     </main>
-    <div class="comments-section" id="commentsSection">
-  <h3>Community Messages</h3>
-  <div id="commentsList" class="comments-list"></div>
-</div>
+    <section class="comments-section section-tint" id="commentsSection">
+      <div class="narrow-copy">
+        <h2>Community Messages</h2>
+        <form class="comment-form" id="commentForm">
+          <label for="commentAuthor">Your Name</label>
+          <input
+            id="commentAuthor"
+            name="author"
+            type="text"
+            placeholder="Your name"
+            required
+          />
+          <label for="commentMessage">Message</label>
+          <textarea
+            id="commentMessage"
+            name="message"
+            rows="4"
+            placeholder="Write a message or review..."
+            required
+          ></textarea>
+          <button class="outline-button" type="submit">Post comment</button>
+        </form>
+        <div id="commentsList" class="comments-list"></div>
+      </div>
+    </section>
     <footer class="site-footer">
       <div>
         <img
