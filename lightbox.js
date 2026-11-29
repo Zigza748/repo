@@ -39,3 +39,71 @@ document.addEventListener('keydown', (event) => {
         closeLightbox();
     }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("commentForm");
+  const commentsList = document.getElementById("commentsList");
+  const STORAGE_KEY = "arte_madrid_comments";
+
+  if (!form || !commentsList) return;
+
+  let comments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+  function renderComments() {
+    commentsList.innerHTML = "";
+    comments.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "comment-card";
+
+      const message = document.createElement("p");
+      message.className = "comment-text";
+      message.textContent = `“${item.comment}”`;
+
+      const footer = document.createElement("div");
+      footer.className = "comment-footer";
+
+      const author = document.createElement("span");
+      author.className = "comment-author";
+      author.textContent = `- ${item.name}`;
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "comment-delete";
+      deleteBtn.textContent = "Delete";
+      deleteBtn.setAttribute("aria-label", `Delete comment by ${item.name}`);
+
+      deleteBtn.addEventListener("click", () => {
+        comments.splice(index, 1);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+        renderComments();
+      });
+
+      footer.appendChild(author);
+      footer.appendChild(deleteBtn);
+
+      card.appendChild(message);
+      card.appendChild(footer);
+      commentsList.appendChild(card);
+    });
+  }
+
+  renderComments();
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nameInput = document.getElementById("commentAuthor");
+    const messageInput = document.getElementById("commentMessage");
+
+    const name = nameInput ? nameInput.value.trim() : "";
+    const comment = messageInput ? messageInput.value.trim() : "";
+
+    if (!name || !comment) return;
+
+    comments.unshift({ name, comment });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+
+    renderComments();
+    form.reset();
+  });
+});
