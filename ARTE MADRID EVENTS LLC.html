@@ -229,10 +229,26 @@
           </article>
         </div>
       </section>
-      <section class="consultation-section section-white" id="consultation">
+      <div
+        class="consultation-modal-backdrop"
+        id="consultationModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="consultationModalTitle"
+        hidden
+      >
         <div class="consultation-card">
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="closeConsultationModal"
+            aria-label="Close consultation form"
+          >
+            &times;
+          </button>
+
           <div class="consultation-header">
-            <h2>Let's Bring Your Vision to Life</h2>
+            <h2 id="consultationModalTitle">Let's Bring Your Vision to Life</h2>
             <p class="consultation-tagline">
               Your vision. Our creativity. Unforgettable experiences.
             </p>
@@ -248,10 +264,9 @@
           </div>
 
           <form class="consultation-form" id="consultationForm">
-            <form class="consultation-form" id="consultationForm">
-  <input type="hidden" name="access_key" value="7be744aa-3a96-46c3-b108-2a4f2519c2af" />
-  <input type="hidden" name="subject" value="New Consultation Request - Arte Madrid Events" />
-  <!-- Contact Information -->
+            <input type="hidden" name="access_key" value="7be744aa-3a96-46c3-b108-2a4f2519c2af" />
+            <input type="hidden" name="subject" value="New Consultation Request - Arte Madrid Events" />
+
             <!-- Contact Information -->
             <div class="form-group-block">
               <h3>Contact Information</h3>
@@ -490,7 +505,7 @@
             </button>
           </div>
         </div>
-      </section>
+      </div>
     </main>
     <section class="comments-section section-tint" id="commentsSection">
       <div class="narrow-copy">
