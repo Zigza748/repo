@@ -107,3 +107,33 @@ document.addEventListener("DOMContentLoaded", () => {
     form.reset();
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const consultForm = document.getElementById("consultationForm");
+  const confirmationBox = document.getElementById("consultationConfirmation");
+  const resetBtn = document.getElementById("resetConsultationBtn");
+
+  if (!consultForm || !confirmationBox) return;
+
+  consultForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const checkedServices = consultForm.querySelectorAll('input[name="services"]:checked');
+    if (checkedServices.length === 0) {
+      alert("Please select at least one service you are interested in.");
+      return;
+    }
+
+    consultForm.hidden = true;
+    confirmationBox.hidden = false;
+    confirmationBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      consultForm.reset();
+      confirmationBox.hidden = true;
+      consultForm.hidden = false;
+    });
+  }
+});

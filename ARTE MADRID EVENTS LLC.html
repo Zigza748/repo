@@ -41,13 +41,7 @@
             alt="Arte Madrid Events logo"
           />
         </div>
-        <a
-          class="consultation-button"
-          href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=X7aiHl4vDkSwJd_fr9jglxdGhDyIXo9Olts81kdQmoZUN1dJMjZYSkxDTDVKMzNTQlAyRUlMRzhOTC4u&route=shorturl"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Book a free<br />consultation</a
-        >
+        
       </section>
       <section class="about section-light" id="about">
         <div class="narrow-copy">
@@ -220,6 +214,264 @@
           </article>
         </div>
       </section>
+      <section class="consultation-section section-white" id="consultation">
+        <div class="consultation-card">
+          <div class="consultation-header">
+            <h2>Let's Bring Your Vision to Life</h2>
+            <p class="consultation-tagline">
+              Your vision. Our creativity. Unforgettable experiences.
+            </p>
+            <p>
+              Whether you're planning a wedding, celebrating a milestone,
+              organizing a cultural event, or seeking professional creative
+              services, we're here to bring your vision to life.
+            </p>
+            <p>
+              Complete the consultation request below, and our team will be in
+              touch to discuss your needs.
+            </p>
+          </div>
+
+          <form class="consultation-form" id="consultationForm">
+            <!-- Contact Information -->
+            <div class="form-group-block">
+              <h3>Contact Information</h3>
+              <p class="required-note">* Required fields</p>
+
+              <label for="consultName">Full Name *</label>
+              <input
+                id="consultName"
+                name="fullName"
+                type="text"
+                placeholder="First and last name"
+                required
+              />
+
+              <label for="consultEmail">Email Address *</label>
+              <input
+                id="consultEmail"
+                name="email"
+                type="email"
+                placeholder="Your email address"
+                required
+              />
+
+              <label for="consultPhone">Phone Number *</label>
+              <input
+                id="consultPhone"
+                name="phone"
+                type="tel"
+                placeholder="(000) 000-0000"
+                required
+              />
+
+              <label for="consultCompany">Company or Organization (Optional)</label>
+              <input
+                id="consultCompany"
+                name="company"
+                type="text"
+                placeholder="Company or organization name"
+              />
+
+              <span class="field-label">Preferred Method of Contact</span>
+              <div class="inline-options">
+                <label class="choice-pill">
+                  <input type="radio" name="contactMethod" value="Email" checked />
+                  <span>Email</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="contactMethod" value="Call" />
+                  <span>Call</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="contactMethod" value="Text" />
+                  <span>Text</span>
+                </label>
+              </div>
+            </div>
+
+            <hr class="form-divider" />
+
+            <!-- Service Information -->
+            <div class="form-group-block">
+              <h3>Service Information</h3>
+              <span class="field-label">Which services are you interested in? *</span>
+              <p class="field-hint">Select all that apply.</p>
+
+              <div class="checkbox-stack">
+                <label class="choice-row">
+                  <input type="checkbox" name="services" value="Photography" />
+                  <span>Photography</span>
+                </label>
+                <label class="choice-row">
+                  <input type="checkbox" name="services" value="Cinematography & Videography" />
+                  <span>Cinematography &amp; Videography</span>
+                </label>
+                <label class="choice-row">
+                  <input type="checkbox" name="services" value="Hair & Makeup Artistry" />
+                  <span>Hair &amp; Makeup Artistry</span>
+                </label>
+                <label class="choice-row">
+                  <input type="checkbox" name="services" value="Creative Styling" />
+                  <span>Creative Styling</span>
+                </label>
+                <label class="choice-row">
+                  <input type="checkbox" name="services" value="Graphic Design" />
+                  <span>Graphic Design</span>
+                </label>
+                <label class="choice-row">
+                  <input type="checkbox" name="services" value="Wedding Planning & Production" />
+                  <span>Wedding Planning &amp; Production</span>
+                </label>
+                <label class="choice-row">
+                  <input type="checkbox" name="services" value="Cultural & Community Event Production" />
+                  <span>Cultural &amp; Community Event Production</span>
+                </label>
+                <label class="choice-row">
+                  <input type="checkbox" name="services" value="Corporate & Private Event Production" />
+                  <span>Corporate &amp; Private Event Production</span>
+                </label>
+                <label class="choice-row">
+                  <input type="checkbox" name="services" value="Other Creative Services" />
+                  <span>Other Creative Services</span>
+                </label>
+              </div>
+
+              <label for="eventType">Type of Event or Project *</label>
+              <select id="eventType" name="eventType" required>
+                <option value="" disabled selected>Select event or project type</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Multicultural / Interfaith Celebration">Multicultural / Interfaith Celebration</option>
+                <option value="Birthday / Milestone">Birthday / Milestone</option>
+                <option value="Portrait / Branding Session">Portrait / Branding Session</option>
+                <option value="Documentary Film">Documentary Film</option>
+                <option value="Community / Cultural Event">Community / Cultural Event</option>
+                <option value="Corporate / Private Event">Corporate / Private Event</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <label for="eventDate">Preferred Event or Project Date</label>
+              <input id="eventDate" name="eventDate" type="date" />
+
+              <label class="choice-row flexible-row">
+                <input type="checkbox" id="flexibleDate" name="flexibleDate" />
+                <span>My date is flexible or not yet confirmed.</span>
+              </label>
+
+              <label for="eventVenue">Event Location or Venue</label>
+              <input
+                id="eventVenue"
+                name="venue"
+                type="text"
+                placeholder="Venue, city, or state"
+              />
+
+              <label for="guestCount">Estimated Number of Guests (If applicable)</label>
+              <select id="guestCount" name="guestCount">
+                <option value="" selected>Select guest count</option>
+                <option value="Under 25">Under 25</option>
+                <option value="25 - 75">25 – 75</option>
+                <option value="75 - 150">75 – 150</option>
+                <option value="150 - 300">150 – 300</option>
+                <option value="300+">300+</option>
+                <option value="Not applicable">Not applicable</option>
+              </select>
+
+              <label for="estimatedBudget">Estimated Budget</label>
+              <select id="estimatedBudget" name="budget">
+                <option value="" selected>Select your budget range</option>
+                <option value="Under $1,500">Under $1,500</option>
+                <option value="$1,500 - $3,500">$1,500 – $3,500</option>
+                <option value="$3,500 - $7,500">$3,500 – $7,500</option>
+                <option value="$7,500 - $15,000">$7,500 – $15,000</option>
+                <option value="$15,000+">$15,000+</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </div>
+
+            <hr class="form-divider" />
+
+            <!-- Tell Us About Your Vision -->
+            <div class="form-group-block">
+              <h3>Tell Us About Your Vision</h3>
+
+              <label for="visionDetails">Project or Event Details *</label>
+              <textarea
+                id="visionDetails"
+                name="details"
+                rows="5"
+                placeholder="Tell us about your vision, preferred style, theme, cultural traditions, special requests, and what you hope to achieve."
+                required
+              ></textarea>
+
+              <label for="referenceLinks">Inspiration or Reference Links (Optional)</label>
+              <input
+                id="referenceLinks"
+                name="references"
+                type="text"
+                placeholder="Pinterest, Instagram, or other links"
+              />
+
+              <span class="field-label">Preferred Consultation Method</span>
+              <div class="checkbox-stack">
+                <label class="choice-row">
+                  <input type="radio" name="consultMethod" value="Virtual Consultation" checked />
+                  <span>Virtual Consultation</span>
+                </label>
+                <label class="choice-row">
+                  <input type="radio" name="consultMethod" value="Phone Consultation" />
+                  <span>Phone Consultation</span>
+                </label>
+                <label class="choice-row">
+                  <input type="radio" name="consultMethod" value="In-Person Consultation" />
+                  <span>In-Person Consultation</span>
+                </label>
+              </div>
+
+              <label for="referralSource">How Did You Hear About Us?</label>
+              <select id="referralSource" name="referral">
+                <option value="" selected>Select an option</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Facebook">Facebook</option>
+                <option value="YouTube">YouTube</option>
+                <option value="Google Search">Google Search</option>
+                <option value="Friend / Family Referral">Friend / Family Referral</option>
+                <option value="Past Event">Past Event</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <hr class="form-divider" />
+
+              <label class="choice-row consent-row">
+                <input type="checkbox" id="privacyConsent" required />
+                <span>
+                  I agree to be contacted by Arte Madrid Events LLC regarding my
+                  consultation request and acknowledge the Privacy Policy.
+                </span>
+              </label>
+
+              <button class="consultation-submit-btn" type="submit">
+                REQUEST A CONSULTATION
+              </button>
+              <p class="disclaimer-note">
+                Submitting this request does not confirm a booking or reserve an event date.
+              </p>
+            </div>
+          </form>
+
+          <!-- Confirmation Message after submission -->
+          <div class="consultation-confirmation" id="consultationConfirmation" hidden>
+            <h3>Thank You for Reaching Out!</h3>
+            <p>
+              We've received your consultation request and our team will review your
+              vision and get back to you within 1–2 business days.
+            </p>
+            <button class="outline-button" type="button" id="resetConsultationBtn">
+              Submit another request
+            </button>
+          </div>
+        </div>
+      </section>
     </main>
     <section class="comments-section section-tint" id="commentsSection">
       <div class="narrow-copy">
@@ -258,7 +510,7 @@
         <h3>Contact Us</h3>
         <p>Utah</p>
         <p>+1 - (385) 472 - 5091</p>
-        <p>artemaddevents@gmail.com</p>
+        <p>artemadridevents@gmail.com</p>
       </div>
       <div>
         <h3>Office Hours</h3>
