@@ -1017,3 +1017,57 @@ header.site-header .nav-cta-btn {
 header.site-header .nav-cta-btn:hover {
   background: #22362d;
 }
+
+/* Fix Consultation Modal Visibility & Scrolling */
+#consultationModal {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 99999 !important;
+  background: rgba(18, 22, 20, 0.72) !important;
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto !important;
+  box-sizing: border-box;
+}
+
+#consultationModal.is-open {
+  display: flex !important;
+}
+
+#consultationModal .consultation-card {
+  position: relative !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100%;
+  max-width: 740px;
+  max-height: 88vh;
+  overflow-y: auto;
+  margin: auto;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 28px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+#closeConsultationModal {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d8d3c8;
+  border-radius: 50%;
+  background: #faf9f6;
+  color: #1f1f1f;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}

@@ -228,3 +228,46 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const openBtn = document.getElementById("openConsultationModal");
+  const closeBtn = document.getElementById("closeConsultationModal");
+  const modal = document.getElementById("consultationModal");
+
+  if (!openBtn || !modal) return;
+
+  function openConsultationPopup(e) {
+    if (e) e.preventDefault();
+    modal.hidden = false;
+    modal.classList.add("is-open");
+    modal.style.display = "flex";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeConsultationPopup() {
+    modal.classList.remove("is-open");
+    modal.hidden = true;
+    modal.style.display = "none";
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+  }
+
+  openBtn.addEventListener("click", openConsultationPopup);
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeConsultationPopup);
+  }
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      closeConsultationPopup();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      closeConsultationPopup();
+    }
+  });
+});
