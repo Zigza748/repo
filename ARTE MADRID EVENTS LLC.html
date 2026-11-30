@@ -833,6 +833,162 @@
     </form>
   </div>
 </div>
+<script>
+  (function () {
+    const PROJECT_DATA = {
+      "weddings-fusion": {
+        category: "Weddings",
+        bg: "#e3e6dd",
+        service: "Weddings",
+        date: "MAY 8, 2025",
+        title: "A Fusion of Love, Faith & Culture",
+        desc: "Filipino-American wedding honoring Catholic and Latter-day Saint traditions. Personal portfolio project.",
+        note: "Developer: replace this placeholder with the actual project gallery, video, and verified project details."
+      },
+      "films-70-years": {
+        category: "Films",
+        bg: "#eadbc0",
+        service: "Films",
+        date: "FEBRUARY 1, 2025",
+        title: "Celebrating 70 Remarkable Years",
+        desc: "Milestone documentary and event film capturing family stories and multi-generational memories.",
+        note: "Developer: replace this placeholder with the actual project gallery, video, and verified project details."
+      },
+      "cultural-bayanihan": {
+        category: "Cultural Events",
+        bg: "#e3e6dd",
+        service: "Cultural Events",
+        date: "OCTOBER 17, 2026",
+        title: "Bayanihan Fiesta",
+        desc: "Community cultural celebration highlighting heritage performances, music, and shared traditions.",
+        note: "Developer: replace this placeholder with the actual project gallery, video, and verified project details."
+      },
+      "cultural-peru-fest": {
+        category: "Cultural Events",
+        bg: "#eadbc0",
+        service: "Cultural Events",
+        date: "NOVEMBER 7, 2026",
+        title: "Peru Fest",
+        desc: "Vibrant cultural festival showcasing regional arts, food, and live entertainment.",
+        note: "Developer: replace this placeholder with the actual project gallery, video, and verified project details."
+      },
+      "photo-portraits": {
+        category: "Photography",
+        bg: "#f3eee4",
+        service: "Photography",
+        date: "PORTFOLIO COLLECTION",
+        title: "Portraits & Lifestyle",
+        desc: "Editorial and natural-light portrait sessions tailored to personal milestones and everyday stories.",
+        note: "Developer: replace this placeholder with the actual project gallery, video, and verified project details."
+      },
+      "beauty-editorial": {
+        category: "Beauty",
+        bg: "#e9d8b7",
+        service: "Beauty",
+        date: "PORTFOLIO COLLECTION",
+        title: "Beauty & Editorial",
+        desc: "Styled beauty and editorial direction crafted for events, campaigns, and creative features.",
+        note: "Developer: replace this placeholder with the actual project gallery, video, and verified project details."
+      }
+    };
 
+    const projectModal = document.getElementById("projectModal");
+    const consultationModal = document.getElementById("consultationModal");
+    const openConsultBtn = document.getElementById("openConsultationModal");
+    const closeProjectBtn = document.getElementById("closeProjectModal");
+    const closeConsultBtn = document.getElementById("closeConsultationModal");
+    const planBtn = document.getElementById("planFromProjectBtn");
+    const serviceField = document.getElementById("modalService");
+
+    let currentService = "";
+
+    function syncScrollLock() {
+      const anyOpen =
+        (projectModal && !projectModal.hidden) ||
+        (consultationModal && !consultationModal.hidden);
+      document.documentElement.style.overflow = anyOpen ? "hidden" : "";
+      document.body.style.overflow = anyOpen ? "hidden" : "";
+    }
+
+    function openProject(key) {
+      if (!projectModal) return;
+      const item = PROJECT_DATA[key] || PROJECT_DATA["weddings-fusion"];
+      currentService = item.service;
+
+      const banner = document.getElementById("projectModalBanner");
+      const bannerTitle = document.getElementById("projectModalBannerTitle");
+      const dateEl = document.getElementById("projectModalDate");
+      const titleEl = document.getElementById("projectModalTitle");
+      const descEl = document.getElementById("projectModalDesc");
+      const noteEl = document.getElementById("projectModalNote");
+
+      if (banner) banner.style.background = item.bg;
+      if (bannerTitle) bannerTitle.textContent = item.category;
+      if (dateEl) dateEl.textContent = item.date;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+      if (noteEl) noteEl.textContent = item.note;
+
+      if (consultationModal) consultationModal.hidden = true;
+      projectModal.hidden = false;
+      syncScrollLock();
+    }
+
+    function openConsult(serviceToSelect) {
+      if (!consultationModal) return;
+      if (projectModal) projectModal.hidden = true;
+
+      if (serviceField && serviceToSelect) {
+        const match = Array.from(serviceField.options).find(
+          (opt) => opt.value === serviceToSelect
+        );
+        if (match) serviceField.value = serviceToSelect;
+      }
+
+      consultationModal.hidden = false;
+      syncScrollLock();
+    }
+
+    document.addEventListener("click", function (e) {
+      const viewBtn = e.target.closest(".view-project-btn");
+      if (viewBtn) {
+        e.preventDefault();
+        openProject(viewBtn.dataset.projectKey);
+        return;
+      }
+
+      if (e.target.closest("#openConsultationModal")) {
+        e.preventDefault();
+        openConsult("");
+        return;
+      }
+
+      if (e.target.closest("#planFromProjectBtn")) {
+        e.preventDefault();
+        openConsult(currentService);
+        return;
+      }
+
+      if (e.target.closest("#closeProjectModal") || e.target === projectModal) {
+        if (projectModal) projectModal.hidden = true;
+        syncScrollLock();
+        return;
+      }
+
+      if (e.target.closest("#closeConsultationModal") || e.target === consultationModal) {
+        if (consultationModal) consultationModal.hidden = true;
+        syncScrollLock();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (projectModal) projectModal.hidden = true;
+        if (consultationModal) consultationModal.hidden = true;
+        syncScrollLock();
+      }
+    });
+  })();
+</script>
   </body>
 </html>
