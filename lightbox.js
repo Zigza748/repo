@@ -197,3 +197,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const openBtn = document.getElementById("openConsultationModal");
+  const closeBtn = document.getElementById("closeConsultationModal");
+  const modal = document.getElementById("consultationModal");
+
+  if (!openBtn || !modal) return;
+
+  openBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    modal.hidden = false;
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  });
+
+  const hideModal = () => {
+    modal.hidden = true;
+    modal.style.display = "none";
+    document.body.style.overflow = "";
+  };
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", hideModal);
+  }
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      hideModal();
+    }
+  });
+});
