@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
         confirmationBox.hidden = false;
         confirmationBox.scrollIntoView({ behavior: "smooth", block: "center" });
       } else {
-        alert("Something went wrong sending your request. Please try again.");
+        alert("Web3Forms Error: " + (result.message || "Unknown error"));
       }
     } catch (error) {
       alert("Network error. Please check your connection and try again.");
