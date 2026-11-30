@@ -137,3 +137,63 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const consultForm = document.getElementById("consultationForm");
+  const confirmationBox = document.getElementById("consultationConfirmation");
+  const resetBtn = document.getElementById("resetConsultationBtn");
+
+  if (!consultForm || !confirmationBox) return;
+
+  consultForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const checkedServices = consultForm.querySelectorAll('input[name="services"]:checked');
+    if (checkedServices.length === 0) {
+      alert("Please select at least one service you are interested in.");
+      return;
+    }
+
+    const submitBtn = consultForm.querySelector(".consultation-submit-btn");
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "SENDING...";
+
+    const formData = new FormData(consultForm);
+    // Combine all checked services into one readable field for the email
+    const selectedServices = Array.from(checkedServices)
+      .map((cb) => cb.value)
+      .join(", ");
+    formData.delete("services");
+    formData.append("services", selectedServices);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        consultForm.hidden = true;
+        confirmationBox.hidden = false;
+        confirmationBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        alert("Something went wrong sending your request. Please try again.");
+      }
+    } catch (error) {
+      alert("Network error. Please check your connection and try again.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      consultForm.reset();
+      confirmationBox.hidden = true;
+      consultForm.hidden = false;
+    });
+  }
+});
