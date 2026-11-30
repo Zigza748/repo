@@ -18,10 +18,25 @@
     <script src="lightbox.js" defer></script>
   </head>
   <body class="moving-bg">
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Arte Madrid Events home"
-        ><img src="Arte Madrid Events logo.png" alt="Arte Madrid Events"
-      /></a>
+  <header class="site-header">
+      <div class="nav-container">
+        <a class="brand" href="#top" aria-label="Arte Madrid Events home">
+          <img src="Arte Madrid Events logo.png" alt="Arte Madrid Events" />
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="#top">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#commentsSection">Reviews</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button type="button" class="nav-cta-btn" id="openConsultationModal">
+          LET'S TALK
+        </button>
+      </div>
     </header>
     <main id="top">
       <section class="hero section-pattern">
