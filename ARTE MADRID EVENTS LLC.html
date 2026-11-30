@@ -707,5 +707,119 @@
       ><img class="lightbox-image" alt="" />
       <p class="lightbox-caption"></p>
     </div>
+    <!-- Project Details Modal -->
+<div class="site-modal-backdrop" id="projectModal" hidden>
+  <div class="site-modal-card" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <button type="button" class="site-modal-close" id="closeProjectModal" aria-label="Close project details">
+      &times;
+    </button>
+
+    <div class="project-modal-banner" id="projectModalBanner">
+      <span class="project-modal-banner-title" id="projectModalBannerTitle">Weddings</span>
+      <span class="project-modal-banner-sub">PORTFOLIO IMAGE PLACEHOLDER</span>
+    </div>
+
+    <p class="project-modal-date" id="projectModalDate">MAY 8, 2025</p>
+    <h2 class="project-modal-title" id="projectModalTitle">A Fusion of Love, Faith &amp; Culture</h2>
+    <p class="project-modal-desc" id="projectModalDesc">
+      Filipino-American wedding honoring Catholic and Latter-day Saint traditions. Personal portfolio project.
+    </p>
+    <p class="project-modal-note" id="projectModalNote">
+      Developer: replace this placeholder with the actual project gallery, video, and verified project details.
+    </p>
+
+    <button type="button" class="project-plan-btn" id="planFromProjectBtn">
+      PLAN YOUR OWN PROJECT
+    </button>
+  </div>
+</div>
+
+<!-- Request a Consultation Modal -->
+<div class="site-modal-backdrop" id="consultationModal" hidden>
+  <div class="site-modal-card" role="dialog" aria-modal="true" aria-labelledby="consultationModalHeading">
+    <button type="button" class="site-modal-close" id="closeConsultationModal" aria-label="Close consultation form">
+      &times;
+    </button>
+
+    <p class="consult-kicker">LET'S CREATE SOMETHING MEANINGFUL</p>
+    <h2 class="consult-heading" id="consultationModalHeading">Request a Consultation</h2>
+    <p class="consult-sub">Tell us about your vision and preferred services.</p>
+
+    <form class="consult-modal-form" id="consultationModalForm">
+      <input type="hidden" name="access_key" value="7be744aa-3a96-46c3-b108-2a4f2519c2af" />
+      <input type="hidden" name="subject" value="New Consultation Request - Arte Madrid Events" />
+
+      <div class="consult-row-2">
+        <div class="consult-field">
+          <label for="modalName">Full name *</label>
+          <input id="modalName" name="fullName" type="text" placeholder="Your name" required />
+        </div>
+        <div class="consult-field">
+          <label for="modalEmail">Email *</label>
+          <input id="modalEmail" name="email" type="email" placeholder="Your email" required />
+        </div>
+      </div>
+
+      <div class="consult-field">
+        <label for="modalPhone">Phone number</label>
+        <input id="modalPhone" name="phone" type="tel" placeholder="Your phone number" />
+      </div>
+
+      <div class="consult-field">
+        <label for="modalService">Service *</label>
+        <select id="modalService" name="service" required>
+          <option value="" selected disabled>Select a service</option>
+          <option value="Weddings">Weddings</option>
+          <option value="Cultural Events">Cultural Events</option>
+          <option value="Photography">Photography</option>
+          <option value="Films">Films</option>
+          <option value="Beauty">Beauty</option>
+        </select>
+      </div>
+
+      <div class="consult-row-2">
+        <div class="consult-field">
+          <label for="modalDate">Preferred date</label>
+          <input id="modalDate" name="preferredDate" type="date" />
+        </div>
+        <div class="consult-field">
+          <label for="modalLocation">Event location</label>
+          <input id="modalLocation" name="location" type="text" placeholder="City or venue" />
+        </div>
+      </div>
+
+      <div class="consult-field">
+        <label for="modalBudget">Estimated budget</label>
+        <select id="modalBudget" name="budget">
+          <option value="Not yet determined" selected>Not yet determined</option>
+          <option value="Under $1,500">Under $1,500</option>
+          <option value="$1,500 - $3,500">$1,500 - $3,500</option>
+          <option value="$3,500 - $7,500">$3,500 - $7,500</option>
+          <option value="$7,500 - $15,000">$7,500 - $15,000</option>
+          <option value="$15,000+">$15,000+</option>
+        </select>
+      </div>
+
+      <div class="consult-field">
+        <label for="modalVision">Tell us about your vision *</label>
+        <textarea
+          id="modalVision"
+          name="vision"
+          rows="4"
+          placeholder="Event type, style, traditions, and special requests"
+          required
+        ></textarea>
+      </div>
+
+      <label class="consult-consent">
+        <input type="checkbox" id="modalConsent" required />
+        <span>I agree to be contacted regarding my inquiry.</span>
+      </label>
+
+      <button type="submit" class="consult-submit-btn">SUBMIT CONSULTATION REQUEST</button>
+      <p class="consult-status" id="modalFormStatus" role="status"></p>
+    </form>
+  </div>
+</div>
   </body>
 </html>
