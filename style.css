@@ -1071,3 +1071,170 @@ header.site-header .nav-cta-btn:hover {
   line-height: 1;
   cursor: pointer;
 }
+
+/* Stories We've Brought to Life - Portfolio Section */
+.portfolio-section {
+  background: #f6f4ef;
+  padding: 64px 20px;
+}
+
+.portfolio-wrapper {
+  max-width: 1040px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 44px 36px 52px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.portfolio-heading {
+  margin: 0 0 22px;
+  text-align: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: #264236;
+}
+
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 34px;
+}
+
+.filter-tab {
+  padding: 6px 14px;
+  border: 1px solid #d8d4ca;
+  background: #ffffff;
+  color: #2f3a35;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-tab:hover {
+  border-color: #2f483d;
+  color: #2f483d;
+}
+
+.filter-tab.is-active {
+  background: #2f483d;
+  border-color: #2f483d;
+  color: #ffffff;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #ece9e2;
+  overflow: hidden;
+}
+
+.portfolio-card.is-hidden {
+  display: none;
+}
+
+.portfolio-thumb {
+  height: 210px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.portfolio-thumb-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.45rem;
+  color: #264236;
+  margin-bottom: 8px;
+}
+
+.portfolio-thumb-caption {
+  position: absolute;
+  bottom: 12px;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b6b66;
+}
+
+.tone-sage {
+  background: #e4e7df;
+}
+
+.tone-sand {
+  background: #eadbc0;
+}
+
+.tone-cream {
+  background: #f3eee4;
+}
+
+.tone-warm {
+  background: #e9d8b7;
+}
+
+.portfolio-body {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.portfolio-meta {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  color: #6e7370;
+}
+
+.portfolio-title {
+  margin: 0 0 14px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: #1f2421;
+}
+
+.portfolio-link {
+  margin-top: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #2f483d;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.portfolio-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .portfolio-wrapper {
+    padding: 28px 18px 36px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}

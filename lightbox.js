@@ -271,3 +271,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const filterButtons = document.querySelectorAll(".portfolio-filters .filter-tab");
+  const portfolioCards = document.querySelectorAll(".portfolio-grid .portfolio-card");
+
+  if (!filterButtons.length || !portfolioCards.length) return;
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selectedFilter = btn.dataset.filter;
+
+      filterButtons.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+
+      portfolioCards.forEach((card) => {
+        const matches = selectedFilter === "all" || card.dataset.category === selectedFilter;
+        card.classList.toggle("is-hidden", !matches);
+      });
+    });
+  });
+});
