@@ -1275,3 +1275,123 @@ header.site-header .nav-cta-btn:hover {
   background: #f6f1e7 !important;
   color: #1f2421 !important;
 }
+
+/* Creative Services 6-Card Grid */
+.creative-services-section {
+  background-color: #f3eee4;
+  padding: 88px 24px 96px;
+}
+
+.creative-services-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.creative-services-kicker {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8b6a35;
+  margin: 0 0 14px;
+}
+
+.creative-services-heading {
+  text-align: center;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #164430;
+  margin: 0 0 14px;
+}
+
+.creative-services-sub {
+  text-align: center;
+  font-size: 0.98rem;
+  color: #5c5e58;
+  margin: 0 auto 48px;
+  max-width: 540px;
+}
+
+.creative-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.creative-service-card {
+  background-color: #ffffff;
+  border: 1px solid #e4ded2;
+  padding: 36px 32px 32px;
+  min-height: 295px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.creative-service-card:hover {
+  transform: translateY(-3px);
+  border-color: #cbb994;
+  box-shadow: 0 12px 28px rgba(22, 68, 48, 0.06);
+}
+
+.creative-service-num {
+  display: block;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #a68446;
+  margin-bottom: 18px;
+}
+
+.creative-service-title {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #164430;
+  margin: 0;
+}
+
+.creative-service-link {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 32px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #2c2f2c;
+  text-decoration: none;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #a68446;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.creative-service-link:hover {
+  color: #164430;
+  border-bottom-color: #164430;
+}
+
+@media (max-width: 900px) {
+  .creative-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .creative-services-section {
+    padding: 64px 18px 72px;
+  }
+
+  .creative-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .creative-service-card {
+    min-height: 230px;
+    padding: 30px 26px 26px;
+  }
+}
