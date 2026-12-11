@@ -1169,6 +1169,12 @@ Arte Madrid Events LLC is a Utah-based multidisciplinary creative studio special
             openProject(viewBtn.dataset.projectKey);
             return;
           }
+                const serviceLink = e.target.closest(".creative-service-link");
+      if (serviceLink) {
+        e.preventDefault();
+        openConsult(serviceLink.dataset.service || "");
+        return;
+      }
 
           if (e.target.closest("#openConsultationModal")) {
             e.preventDefault();
