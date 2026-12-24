@@ -1444,23 +1444,29 @@ header.site-header .nav-cta-btn:hover {
 /* Close (X) button — pinned to top-right */
 #projectModal button[aria-label="Close"],
 #projectModal .modal-close,
-#projectModal .project-modal-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  font-size: 1.75rem;
-  line-height: 1;
-  color: #5b554c;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+#projectModal .project-modal-close,
+#projectModal > div > button:first-child {
+  position: absolute !important;
+  top: 1rem !important;
+  right: 1rem !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(31, 36, 33, 0.06) !important;
+  border: 1px solid rgba(31, 36, 33, 0.18) !important;
+  border-radius: 50% !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+  color: #1f2421 !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  z-index: 10 !important;
 }
 
 #projectModal button[aria-label="Close"]:hover,
