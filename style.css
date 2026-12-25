@@ -1530,6 +1530,7 @@ header.site-header .nav-cta-btn:hover {
 }
 
 #projectModal a:hover,
+#projectModal button:not(.modal-close):not(.project-modal-close):not([aria-label="Close"]):hover,
 #projectModal .modal-cta:hover,
 #projectModal .project-modal-cta:hover,
 #requestFromPricingBtn:hover {
