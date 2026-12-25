@@ -292,3 +292,166 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const SERVICE_PACKAGES = {
+    "Weddings": {
+      title: "Wedding Planning & Production",
+      note: "*Starting rates — custom packages available based on scope & guest count.",
+      tiers: [
+        { name: "Day-of coordination", price: "$950" },
+        { name: "Month-of coordination", price: "$1,600" },
+        { name: "Full-service planning", price: "$3,200+" }
+      ]
+    },
+    "Cultural Events": {
+      title: "Event Planning & Production",
+      note: "*Starting rates — custom packages available based on venue & production scale.",
+      tiers: [
+        { name: "Milestone & private celebrations", price: "$750" },
+        { name: "Cultural & community showcases", price: "$1,400" },
+        { name: "Full-scale production & vendor management", price: "$2,500+" }
+      ]
+    },
+    "Photography": {
+      title: "Photography",
+      note: "*Includes high-resolution edited gallery & print release.",
+      tiers: [
+        { name: "Portrait & engagement session (2 hrs)", price: "$450" },
+        { name: "Half-day event coverage (4 hrs)", price: "$950" },
+        { name: "Full-day wedding & event coverage (8 hrs)", price: "$1,850+" }
+      ]
+    },
+    "Films": {
+      title: "Videography & Cinematography",
+      note: "*Includes licensed music, color grading & digital delivery.",
+      tiers: [
+        { name: "Social highlight reel (1–2 mins)", price: "$600" },
+        { name: "Half-day cinematic coverage (4 hrs)", price: "$1,200" },
+        { name: "Full-day feature film + highlight (8 hrs)", price: "$2,200+" }
+      ]
+    },
+    "Beauty": {
+      title: "Hair, Makeup & Styling",
+      note: "*On-location bridal & event styling; travel fees may apply outside metro area.",
+      tiers: [
+        { name: "Event glam (hair & makeup)", price: "$220" },
+        { name: "Bridal preview + wedding day glam", price: "$480" },
+        { name: "Bridal party & group styling package", price: "$850+" }
+      ]
+    },
+    "Graphic Design & Creative Direction": {
+      title: "Graphic Design & Creative Direction",
+      note: "*Custom print-ready & digital deliverables tailored to your event theme.",
+      tiers: [
+        { name: "Invitation suite & save-the-dates", price: "$350" },
+        { name: "Event signage, menus & program design", price: "$550" },
+        { name: "Full event branding & creative direction", price: "$1,100+" }
+      ]
+    }
+  };
+
+  const pricingModal = document.getElementById("servicePricingModal");
+  const pricingTitle = document.getElementById("pricingModalTitle");
+  const pricingNote = document.getElementById("pricingModalNote");
+  const pricingTiers = document.getElementById("pricingModalTiers");
+  const closePricingBtn = document.getElementById("closePricingModal");
+  const requestFromPricingBtn = document.getElementById("requestFromPricingBtn");
+  const consultModal = document.getElementById("consultationModal");
+
+  let activeServiceName = "";
+
+  function syncScrollLock() {
+    const pricingOpen = pricingModal && !pricingModal.hidden;
+    const consultOpen = consultModal && !consultModal.hidden;
+    const lightboxOpen = lightbox && !lightbox.hidden;
+    const locked = Boolean(pricingOpen || consultOpen || lightboxOpen);
+    document.documentElement.style.overflow = locked ? "hidden" : "";
+    document.body.style.overflow = locked ? "hidden" : "";
+  }
+
+  function openPricingModal(serviceKey) {
+    const pkg = SERVICE_PACKAGES[serviceKey];
+    if (!pkg || !pricingModal) return;
+
+    activeServiceName = serviceKey;
+    if (pricingTitle) pricingTitle.textContent = pkg.title;
+    if (pricingNote) pricingNote.textContent = pkg.note;
+
+    if (pricingTiers) {
+      pricingTiers.innerHTML = "";
+      pkg.tiers.forEach((tier) => {
+        const row = document.createElement("div");
+        row.className = "pricing-tier-row";
+
+        const nameEl = document.createElement("span");
+        nameEl.textContent = tier.name;
+
+        const priceEl = document.createElement("strong");
+        priceEl.textContent = tier.price;
+
+        row.append(nameEl, priceEl);
+        pricingTiers.appendChild(row);
+      });
+    }
+
+    pricingModal.hidden = false;
+    pricingModal.style.display = "flex";
+    syncScrollLock();
+  }
+
+  function closePricingModal() {
+    if (!pricingModal) return;
+    pricingModal.hidden = true;
+    pricingModal.style.display = "none";
+    syncScrollLock();
+  }
+
+  function openConsultWithService(serviceName) {
+    if (!consultModal) return;
+    if (serviceName) {
+      const checkbox = consultModal.querySelector(
+        `input[name="services"][value="${CSS.escape(serviceName)}"]`
+      );
+      if (checkbox) checkbox.checked = true;
+    }
+    consultModal.hidden = false;
+    consultModal.classList.add("is-open");
+    consultModal.style.display = "flex";
+    syncScrollLock();
+  }
+
+  document.addEventListener("click", (e) => {
+    const serviceLink = e.target.closest(".creative-service-link");
+    if (serviceLink) {
+      const key = serviceLink.dataset.service || "";
+      if (!SERVICE_PACKAGES[key] || !pricingModal) return;
+      e.preventDefault();
+      openPricingModal(key);
+      return;
+    }
+
+    if (closePricingBtn && e.target.closest("#closePricingModal")) {
+      closePricingModal();
+      return;
+    }
+
+    if (pricingModal && e.target === pricingModal) {
+      closePricingModal();
+      return;
+    }
+
+    if (requestFromPricingBtn && e.target.closest("#requestFromPricingBtn")) {
+      e.preventDefault();
+      const selected = activeServiceName;
+      closePricingModal();
+      openConsultWithService(selected);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pricingModal && !pricingModal.hidden) {
+      closePricingModal();
+    }
+  });
+});
