@@ -1507,28 +1507,33 @@ header.site-header .nav-cta-btn:hover {
 }
 
 /* Call-to-action button/link ("PLAN YOUR OWN PROJECT") */
+/* Deep forest green editorial CTA button */
 #projectModal a,
 #projectModal .modal-cta,
-#projectModal .project-modal-cta {
+#projectModal .project-modal-cta,
+#requestFromPricingBtn {
   display: inline-block;
-  margin-top: 1.1rem;
-  background: #1d4d3e;
-  color: #ffffff;
-  text-decoration: none;
-  padding: 1rem 2rem;
-  font-size: 0.82rem;
+  margin-top: 1.25rem;
+  background-color: #1d4d3e !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  padding: 0.9rem 1.85rem !important;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem !important;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   border-radius: 2px;
   border: none;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 #projectModal a:hover,
 #projectModal .modal-cta:hover,
-#projectModal .project-modal-cta:hover {
-  background: #15392e;
+#projectModal .project-modal-cta:hover,
+#requestFromPricingBtn:hover {
+  background-color: #15392e !important;
   transform: translateY(-1px);
 }
+
