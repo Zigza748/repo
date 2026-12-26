@@ -455,3 +455,85 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+const PROJECT_GALLERIES = {
+  "A Fusion of Love, Faith & Culture": [
+    // Add real image paths here once ready, e.g.:
+    // { src: "assets/fusion-1.jpg", alt: "Ceremony details" },
+    // { src: "assets/fusion-2.jpg", alt: "Reception table styling" }
+  ]
+};
+
+function renderProjectGallery(images = [], title = "") {
+  const gallery = document.getElementById("projectModalGallery");
+  const hero = document.getElementById("projectModalHero");
+  const thumbs = document.getElementById("projectModalThumbs");
+  if (!gallery || !hero || !thumbs) return;
+
+  if (!images.length) {
+    gallery.hidden = true;
+    hero.removeAttribute("src");
+    thumbs.innerHTML = "";
+    return;
+  }
+
+  gallery.hidden = false;
+  thumbs.innerHTML = "";
+
+  const setActive = (index) => {
+    const item = images[index];
+    hero.src = item.src;
+    hero.alt = item.alt || title;
+    thumbs.querySelectorAll(".project-modal-thumb").forEach((btn, i) => {
+      btn.classList.toggle("is-active", i === index);
+    });
+  };
+
+  images.forEach((item, index) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "project-modal-thumb";
+    btn.setAttribute("aria-label", `View photo ${index + 1} of ${title}`);
+
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.alt || `${title} photo ${index + 1}`;
+
+    btn.appendChild(img);
+    btn.addEventListener("click", () => setActive(index));
+    thumbs.appendChild(btn);
+  });
+
+  setActive(0);
+}
+
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest(
+    ".portfolio-card .view-project, .portfolio-card [data-project], .portfolio-card button, .portfolio-card a"
+  );
+  if (!trigger) return;
+
+  const card = trigger.closest(".portfolio-card");
+  if (!card) return;
+
+  const titleEl = card.querySelector("h3, h2, .portfolio-title");
+  const title = (
+    trigger.dataset.project ||
+    card.dataset.project ||
+    (titleEl ? titleEl.textContent.trim() : "")
+  ).trim();
+
+  const cardImg = card.querySelector("img");
+  const configuredPhotos = PROJECT_GALLERIES[title];
+  const photos =
+    configuredPhotos && configuredPhotos.length
+      ? configuredPhotos
+      : cardImg && cardImg.getAttribute("src")
+        ? [{ src: cardImg.getAttribute("src"), alt: cardImg.alt || title }]
+        : [];
+
+  // Slight delay lets any inline/existing modal opener run first before rendering
+  requestAnimationFrame(() => {
+    renderProjectGallery(photos, title);
+  });
+});
