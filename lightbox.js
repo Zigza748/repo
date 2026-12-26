@@ -537,3 +537,26 @@ document.addEventListener("click", (e) => {
     renderProjectGallery(photos, title);
   });
 });
+
+document.addEventListener("click", (e) => {
+  const modal = document.getElementById("projectModal");
+  if (!modal) return;
+
+  if (e.target.closest("#projectModal .modal-close-btn, #projectModal .site-modal-close, [data-close-modal]")) {
+    modal.hidden = true;
+    modal.classList.remove("is-open", "open", "active");
+    document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
+    document.body.classList.remove("modal-open", "no-scroll");
+  }
+
+  if (e.target.closest("#planFromProjectBtn")) {
+    modal.hidden = true;
+    modal.classList.remove("is-open", "open", "active");
+    const consult = document.getElementById("consultationModal");
+    if (consult) {
+      consult.hidden = false;
+      consult.classList.add("is-open", "open", "active");
+    }
+  }
+});
