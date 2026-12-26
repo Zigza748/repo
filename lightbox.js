@@ -568,8 +568,7 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  const syncGallery = () => {
-    if (modal.hidden) return;
+  const syncNow = () => {
     const title = titleEl.textContent.trim();
     const images = PROJECT_GALLERIES[title];
     if (images && images.length) {
@@ -577,19 +576,13 @@ document.addEventListener("click", (e) => {
     }
   };
 
-  // Re-populate after any existing open handler finishes setting the title/hidden state
-  const observer = new MutationObserver(() => {
-    requestAnimationFrame(syncGallery);
-  });
-
-  observer.observe(modal, {
-    attributes: true,
-    attributeFilter: ["hidden", "class"]
-  });
-
-  observer.observe(titleEl, {
-    childList: true,
-    characterData: true,
-    subtree: true
-  });
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (!e.target.closest("a, button, [role='button']")) return;
+      [0, 50, 200].forEach((ms) => setTimeout(syncNow, ms));
+    },
+    true
+  );
 })();
+
