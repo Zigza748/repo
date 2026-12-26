@@ -458,10 +458,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const PROJECT_GALLERIES = {
   "A Fusion of Love, Faith & Culture": [
-    // Add real image paths here once ready, e.g.:
-    // { src: "assets/fusion-1.jpg", alt: "Ceremony details" },
-    // { src: "assets/fusion-2.jpg", alt: "Reception table styling" }
-  ]
+  { src: "https://picsum.photos/id/1015/900/600", alt: "Test photo 1" },
+  { src: "https://picsum.photos/id/1018/900/600", alt: "Test photo 2" },
+  { src: "https://picsum.photos/id/1025/900/600", alt: "Test photo 3" }
+  ],
 };
 
 function renderProjectGallery(images = [], title = "") {
