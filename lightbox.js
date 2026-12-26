@@ -560,3 +560,36 @@ document.addEventListener("click", (e) => {
     }
   }
 });
+
+(() => {
+  const modal = document.getElementById("projectModal");
+  const titleEl = document.getElementById("projectModalTitle");
+  if (!modal || !titleEl || typeof renderProjectGallery !== "function" || typeof PROJECT_GALLERIES === "undefined") {
+    return;
+  }
+
+  const syncGallery = () => {
+    if (modal.hidden) return;
+    const title = titleEl.textContent.trim();
+    const images = PROJECT_GALLERIES[title];
+    if (images && images.length) {
+      renderProjectGallery(images, title);
+    }
+  };
+
+  // Re-populate after any existing open handler finishes setting the title/hidden state
+  const observer = new MutationObserver(() => {
+    requestAnimationFrame(syncGallery);
+  });
+
+  observer.observe(modal, {
+    attributes: true,
+    attributeFilter: ["hidden", "class"]
+  });
+
+  observer.observe(titleEl, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+})();
