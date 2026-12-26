@@ -899,10 +899,21 @@ Arte Madrid Events LLC is a Utah-based multidisciplinary creative studio special
           Developer: replace this placeholder with the actual project gallery,
           video, and verified project details.
         </p>
-              <div id="projectModalGallery" class="project-modal-gallery" hidden>
-        <img id="projectModalHero" class="project-modal-hero" src="" alt="" />
-        <div id="projectModalThumbs" class="project-modal-thumbs" role="list"></div>
-      </div>
+        <div id="projectModal" class="project-modal-backdrop" hidden>
+  <div class="project-modal-card">
+    <button type="button" class="modal-close-btn" aria-label="Close">&times;</button>
+    <p id="projectModalEyebrow"></p>
+    <h2 id="projectModalTitle"></h2>
+
+    <div id="projectModalGallery" class="project-modal-gallery" hidden>
+      <img id="projectModalHero" class="project-modal-hero" src="" alt="" />
+      <div id="projectModalThumbs" class="project-modal-thumbs" role="list"></div>
+    </div>
+
+    <p id="projectModalDescription"></p>
+    <a id="projectModalCta" href="#consultation">Plan Your Own Project</a>
+  </div>
+</div>
 
 
         <button type="button" class="project-plan-btn" id="planFromProjectBtn">
