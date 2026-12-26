@@ -577,12 +577,14 @@ document.addEventListener("click", (e) => {
   };
 
   document.addEventListener(
-    "click",
-    (e) => {
-      if (!e.target.closest("a, button, [role='button']")) return;
-      [0, 50, 200].forEach((ms) => setTimeout(syncNow, ms));
-    },
-    true
-  );
+  "click",
+  (e) => {
+    if (e.target.closest("#projectModalThumbs, .project-modal-thumb, #projectModalGallery")) return;
+    if (!e.target.closest("a, button, [role='button']")) return;
+    [0, 50, 200].forEach((ms) => setTimeout(syncNow, ms));
+  },
+  true
+);
+
 })();
 
