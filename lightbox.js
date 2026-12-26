@@ -458,11 +458,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const PROJECT_GALLERIES = {
   "A Fusion of Love, Faith & Culture": [
-  { src: "https://picsum.photos/id/1015/900/600", alt: "Test photo 1" },
-  { src: "https://picsum.photos/id/1018/900/600", alt: "Test photo 2" },
-  { src: "https://picsum.photos/id/1025/900/600", alt: "Test photo 3" }
+    { src: "https://picsum.photos/id/1015/900/600", alt: "Weddings photo 1" },
+    { src: "https://picsum.photos/id/1018/900/600", alt: "Weddings photo 2" },
+    { src: "https://picsum.photos/id/1025/900/600", alt: "Weddings photo 3" }
   ],
+  "Celebrating 50 Remarkable Years": [
+    { src: "https://picsum.photos/id/1035/900/600", alt: "Films photo 1" },
+    { src: "https://picsum.photos/id/1039/900/600", alt: "Films photo 2" },
+    { src: "https://picsum.photos/id/1043/900/600", alt: "Films photo 3" }
+  ],
+  "Cultural Events": [
+    { src: "https://picsum.photos/id/1050/900/600", alt: "Cultural Events photo 1" },
+    { src: "https://picsum.photos/id/1056/900/600", alt: "Cultural Events photo 2" },
+    { src: "https://picsum.photos/id/1060/900/600", alt: "Cultural Events photo 3" }
+  ],
+  "Fundraising Events": [
+    { src: "https://picsum.photos/id/1067/900/600", alt: "Fundraising Events photo 1" },
+    { src: "https://picsum.photos/id/1074/900/600", alt: "Fundraising Events photo 2" },
+    { src: "https://picsum.photos/id/1080/900/600", alt: "Fundraising Events photo 3" }
+  ],
+  "Portraits & Lifestyle": [
+    { src: "https://picsum.photos/id/1084/900/600", alt: "Photography photo 1" },
+    { src: "https://picsum.photos/id/1081/900/600", alt: "Photography photo 2" },
+    { src: "https://picsum.photos/id/1062/900/600", alt: "Photography photo 3" }
+  ],
+  "Beauty & Editorial": [
+    { src: "https://picsum.photos/id/1027/900/600", alt: "Beauty photo 1" },
+    { src: "https://picsum.photos/id/1011/900/600", alt: "Beauty photo 2" },
+    { src: "https://picsum.photos/id/1005/900/600", alt: "Beauty photo 3" }
+  ]
 };
+
 
 function renderProjectGallery(images = [], title = "") {
   const gallery = document.getElementById("projectModalGallery");
