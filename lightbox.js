@@ -462,7 +462,7 @@ const PROJECT_GALLERIES = {
     { src: "https://picsum.photos/id/1018/900/600", alt: "Weddings photo 2" },
     { src: "https://picsum.photos/id/1025/900/600", alt: "Weddings photo 3" }
   ],
-  "Celebrating 50 Remarkable Years": [
+  "Celebrating 70 Remarkable Years": [
     { src: "https://picsum.photos/id/1035/900/600", alt: "Films photo 1" },
     { src: "https://picsum.photos/id/1039/900/600", alt: "Films photo 2" },
     { src: "https://picsum.photos/id/1043/900/600", alt: "Films photo 3" }
