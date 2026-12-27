@@ -508,6 +508,72 @@ function buildPlannerSummary() {
   ].filter(Boolean).join(" • ");
 }
 
+const ADDON_OPTIONS = ["Photo/Video", "MC/Host", "Custom Decor", "Livestream"];
+
+function renderPlanner() {
+  const section = document.getElementById("planYourOwnSection");
+  const typesEl = document.getElementById("plannerTypes");
+  const addonsEl = document.getElementById("plannerAddons");
+  const dateEl = document.getElementById("plannerDate");
+  const guestsEl = document.getElementById("plannerGuests");
+  const summaryEl = document.getElementById("plannerSummary");
+  if (!section || !typesEl || !addonsEl || !summaryEl) return;
+
+  typesEl.innerHTML = Object.keys(EVENT_PACKAGES)
+    .map((type) => {
+      const active = type === plannerState.type ? ' aria-pressed="true"' : "";
+      return `<button type="button" data-planner-type="${type}"${active}>${type}</button>`;
+    })
+    .join("");
+
+  addonsEl.innerHTML = ADDON_OPTIONS
+    .map((addon) => {
+      const checked = plannerState.addons.includes(addon) ? "checked" : "";
+      return `<label><input type="checkbox" value="${addon}" ${checked}> ${addon}</label>`;
+    })
+    .join("");
+
+  if (dateEl) dateEl.value = plannerState.date;
+  if (guestsEl) guestsEl.value = plannerState.guests;
+  summaryEl.textContent = buildPlannerSummary();
+}
+
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest("#planYourOwnBtn, [data-plan-open], a[href*='plan']");
+  if (trigger) {
+    const section = document.getElementById("planYourOwnSection");
+    if (section) {
+      e.preventDefault();
+      section.hidden = !section.hidden;
+      renderPlanner();
+      if (!section.hidden) section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    return;
+  }
+
+  const typeBtn = e.target.closest("[data-planner-type]");
+  if (typeBtn) {
+    plannerState.type = typeBtn.dataset.plannerType;
+    renderPlanner();
+  }
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.id === "plannerDate") {
+    plannerState.date = e.target.value;
+    renderPlanner();
+  } else if (e.target.id === "plannerGuests") {
+    plannerState.guests = Number(e.target.value) || 1;
+    renderPlanner();
+  } else if (e.target.closest("#plannerAddons input[type='checkbox']")) {
+    plannerState.addons = [...document.querySelectorAll("#plannerAddons input[type='checkbox']:checked")].map(
+      (cb) => cb.value
+    );
+    renderPlanner();
+  }
+});
+
+
 
 const PROJECT_GALLERIES = {
   "A Fusion of Love, Faith & Culture": [
