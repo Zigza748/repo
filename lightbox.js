@@ -489,6 +489,25 @@ const EVENT_PACKAGES = {
   }
 };
 
+const plannerState = {
+  type: "Weddings",
+  date: "",
+  guests: 100,
+  addons: []
+};
+
+function buildPlannerSummary() {
+  const pkg = EVENT_PACKAGES[plannerState.type] || {};
+  const addonsText = plannerState.addons.length ? plannerState.addons.join(", ") : "None selected";
+  return [
+    `Event: ${plannerState.type}`,
+    `Date: ${plannerState.date || "Flexible"}`,
+    `Guests: ${plannerState.guests}`,
+    `Add-ons: ${addonsText}`,
+    pkg.subtitle ? `Focus: ${pkg.subtitle}` : ""
+  ].filter(Boolean).join(" • ");
+}
+
 
 const PROJECT_GALLERIES = {
   "A Fusion of Love, Faith & Culture": [
