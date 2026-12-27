@@ -456,6 +456,40 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+const EVENT_PACKAGES = {
+  "Weddings": {
+    subtitle: "Ceremony, reception & cultural coordination",
+    highlights: ["Timeline planning", "Vendor coordination", "Guest flow"],
+    cta: "Book Consultation"
+  },
+  "Films": {
+    subtitle: "Highlight reels, full coverage & storytelling",
+    highlights: ["Multi-cam setup", "Color grading", "Teaser edit"],
+    cta: "Request Film Quote"
+  },
+  "Cultural Events": {
+    subtitle: "Heritage showcases, gatherings & traditions",
+    highlights: ["Stage cues", "Program pacing", "Audio/visual check"],
+    cta: "Plan Cultural Event"
+  },
+  "Fundraising Events": {
+    subtitle: "Galas, charity drives & donor experiences",
+    highlights: ["Run-of-show", "Sponsor spotlights", "Check-in flow"],
+    cta: "Plan Fundraiser"
+  },
+  "Photography": {
+    subtitle: "Portraits, editorial & live event coverage",
+    highlights: ["Shot list prep", "Lighting plan", "Curated gallery"],
+    cta: "Book Session"
+  },
+  "Beauty": {
+    subtitle: "Bridal prep, editorial glam & touch-up schedules",
+    highlights: ["Trial run", "On-site schedule", "Look transitions"],
+    cta: "Reserve Beauty Slot"
+  }
+};
+
+
 const PROJECT_GALLERIES = {
   "A Fusion of Love, Faith & Culture": [
     { src: "https://picsum.photos/id/1015/900/600", alt: "Weddings photo 1" },
