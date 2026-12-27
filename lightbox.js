@@ -539,7 +539,9 @@ function renderPlanner() {
 }
 
 document.addEventListener("click", (e) => {
-  const trigger = e.target.closest("#planYourOwnBtn, [data-plan-open], a[href*='plan']");
+  const trigger = e.target.closest(
+    "#planYourOwnBtn, .project-plan-btn, [data-plan-open], a[href*='plan']"
+  );
   if (trigger) {
     const section = document.getElementById("planYourOwnSection");
     if (section) {
