@@ -549,15 +549,14 @@ document.addEventListener("click", (e) => {
       modal.classList.remove("is-open", "open", "active");
     }
 
-    const section = document.getElementById("planYourOwnSection");
-    if (section) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      section.hidden = false;
-      section.style.display = "block";
-      renderPlanner();
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
+        const plannerModal = document.getElementById("planYourOwnModal");
+    if (plannerModal) {
+      plannerModal.hidden = false;
+      plannerModal.classList.add("is-open");
     }
+    section.hidden = false;
+    section.style.display = "block";
+    renderPlanner();
     return;
   }
 

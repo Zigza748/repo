@@ -1062,14 +1062,23 @@ Arte Madrid Events LLC is a Utah-based multidisciplinary creative studio special
         </form>
       </div>
     </div>
-    <section id="planYourOwnSection" hidden>
-  <h3>Plan Your Own Event</h3>
-  <div id="plannerTypes"></div>
-  <input id="plannerDate" type="date" />
-  <input id="plannerGuests" type="number" value="100" min="1" />
-  <div id="plannerAddons"></div>
-  <p id="plannerSummary"></p>
-</section>
+   <div class="site-modal-backdrop" id="planYourOwnModal" hidden>
+  <div class="site-modal-card planner-modal-card" role="dialog" aria-modal="true" aria-labelledby="plannerTitle">
+    <button type="button" class="modal-close-btn" id="closePlannerModal" aria-label="Close planner">&times;</button>
+
+    <section id="planYourOwnSection">
+      <h3 id="plannerTitle">Plan Your Own Event</h3>
+      <div id="plannerTypes"></div>
+      <div class="planner-inputs">
+        <label>Date <input type="date" id="plannerDate"></label>
+        <label>Guests <input type="number" id="plannerGuests" min="1" value="100"></label>
+      </div>
+      <div id="plannerAddons"></div>
+      <div id="plannerSummary"></div>
+    </section>
+  </div>
+</div>
+
 
     <script>
       (function () {
