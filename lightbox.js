@@ -542,16 +542,18 @@ document.addEventListener("click", (e) => {
   const trigger = e.target.closest(
     "#planYourOwnBtn, .project-plan-btn, [data-plan-open], a[href*='plan']"
   );
-  if (trigger) {
-    const section = document.getElementById("planYourOwnSection");
-    if (section) {
-      e.preventDefault();
-      section.hidden = !section.hidden;
-      renderPlanner();
-      if (!section.hidden) section.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    return;
+ if (trigger) {
+  const section = document.getElementById("planYourOwnSection");
+  if (section) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    section.hidden = !section.hidden;
+    renderPlanner();
+    if (!section.hidden) section.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  return;
+}
+
 
   const typeBtn = e.target.closest("[data-planner-type]");
   if (typeBtn) {
