@@ -1781,3 +1781,49 @@ header.site-header .nav-cta-btn:hover {
   border: 1px solid rgba(212, 175, 55, 0.35);
   line-height: 1.5;
 }
+
+/* High-contrast event-type pills (black text) */
+#plannerTypes button,
+#plannerTypes [data-planner-type] {
+  background: #f5efe6;
+  color: #111111;
+  border: 1px solid rgba(17, 17, 17, 0.25);
+  font-weight: 500;
+}
+
+#plannerTypes button:hover,
+#plannerTypes [data-planner-type]:hover {
+  background: #e6d8be;
+  color: #111111;
+  border-color: #b88b2a;
+}
+
+#plannerTypes .is-active,
+#plannerTypes [aria-pressed="true"],
+#plannerTypes .active {
+  background: #d4af37;
+  color: #111111;
+  border-color: #111111;
+  font-weight: 700;
+}
+
+/* CTA button below summary */
+.planner-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.planner-cta-btn {
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 1px solid #111111;
+  background: #d4af37;
+  color: #111111;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.planner-cta-btn:hover {
+  background: #e3c252;
+}
