@@ -558,7 +558,18 @@ document.addEventListener("click", (e) => {
     section.style.display = "block";
     renderPlanner();
     return;
+  } 
+   const closeBtn = e.target.closest("#closePlannerModal");
+  const isBackdrop = e.target.id === "planYourOwnModal";
+  if (closeBtn || isBackdrop) {
+    const plannerModal = document.getElementById("planYourOwnModal");
+    if (plannerModal) {
+      plannerModal.classList.remove("is-open");
+      plannerModal.hidden = true;
+    }
+    return;
   }
+
 
   const typeBtn = e.target.closest("[data-planner-type]");
   if (typeBtn) {
