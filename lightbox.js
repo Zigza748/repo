@@ -775,3 +775,81 @@ document.addEventListener("click", (e) => {
 
 })();
 
+document.addEventListener("DOMContentLoaded", () => {
+  const pricingModal = document.getElementById("pricingModal");
+  const pricingTitle = document.getElementById("pricingModalTitle");
+  const pricingTiers = document.getElementById("pricingModalTiers");
+  const pricingNote = document.getElementById("pricingModalNote");
+  const closePricingBtn = document.getElementById("closePricingModal");
+  const requestFromPricingBtn = document.getElementById("requestFromPricingBtn");
+
+  if (!pricingModal) return;
+
+  function closePricingModal() {
+    pricingModal.classList.remove("is-open");
+    pricingModal.classList.add("hidden");
+    pricingModal.style.display = "none";
+    pricingModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function openPricingModal(serviceKey) {
+    // Match exact key OR case-insensitive key (fixes "cultural events" vs "Cultural Events")
+    const matchedKey = Object.keys(SERVICE_PACKAGES).find(
+      (k) => k.toLowerCase() === serviceKey.trim().toLowerCase()
+    );
+    const pkg = SERVICE_PACKAGES[matchedKey];
+    if (!pkg) return;
+
+    pricingTitle.textContent = pkg.title;
+    pricingNote.textContent = pkg.note;
+    pricingTiers.innerHTML = pkg.tiers
+      .map(
+        (t) =>
+          `<div class="pricing-tier"><span>${t.name}</span><strong>${t.price}</strong></div>`
+      )
+      .join("");
+
+    pricingModal.classList.remove("hidden");
+    pricingModal.classList.add("is-open");
+    pricingModal.style.display = "flex";
+    pricingModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  // Open when clicking any "Services & Pricing" link
+  document.querySelectorAll(".creative-service-link").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      openPricingModal(link.dataset.service || "");
+    });
+  });
+
+  // Close with X button
+  if (closePricingBtn) {
+    closePricingBtn.addEventListener("click", closePricingModal);
+  }
+
+  // Close when clicking the dimmed backdrop
+  pricingModal.addEventListener("click", (e) => {
+    if (e.target === pricingModal || e.target.hasAttribute("data-close-pricing")) {
+      closePricingModal();
+    }
+  });
+
+  // Close with Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pricingModal.classList.contains("is-open")) {
+      closePricingModal();
+    }
+  });
+
+  // Optional: "Request Consultation" button inside pricing modal
+  if (requestFromPricingBtn) {
+    requestFromPricingBtn.addEventListener("click", () => {
+      closePricingModal();
+      const consultOpen = document.getElementById("openConsultationModal");
+      if (consultOpen) consultOpen.click();
+    });
+  }
+});
