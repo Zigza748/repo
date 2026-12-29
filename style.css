@@ -1665,3 +1665,119 @@ header.site-header .nav-cta-btn:hover {
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
 }
+
+/* Planner Modal Polish */
+#planYourOwnModal .planner-modal-card {
+  position: relative;
+  width: min(640px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 28px 30px;
+  border-radius: 16px;
+  background: #141312;
+  color: #f5efe6;
+  border: 1px solid rgba(245, 239, 230, 0.14);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+#planYourOwnModal .modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 239, 230, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5efe6;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#planYourOwnModal .modal-close-btn:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: #d4af37;
+}
+
+#planYourOwnModal h3 {
+  margin: 0 0 18px;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+}
+
+#plannerTypes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+#plannerTypes button,
+#plannerTypes [data-planner-type] {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 239, 230, 0.22);
+  background: transparent;
+  color: #f5efe6;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#plannerTypes .is-active,
+#plannerTypes [aria-pressed="true"] {
+  background: #d4af37;
+  color: #141312;
+  border-color: #d4af37;
+  font-weight: 600;
+}
+
+#planYourOwnModal .planner-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+#planYourOwnModal .planner-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: rgba(245, 239, 230, 0.78);
+}
+
+#planYourOwnModal .planner-inputs input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 239, 230, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5efe6;
+}
+
+#plannerAddons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#plannerAddons label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 239, 230, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#plannerSummary {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  line-height: 1.5;
+}
