@@ -1072,6 +1072,37 @@ header.site-header .nav-cta-btn:hover {
   cursor: pointer;
 }
 
+.pricing-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.pricing-modal.is-open {
+  display: flex;
+}
+
+.pricing-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.pricing-modal__dialog {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  color: #111;
+  padding: 1.5rem;
+  border-radius: 12px;
+  max-width: 520px;
+  width: calc(100% - 2rem);
+}
+
+
 /* Stories We've Brought to Life - Portfolio Section */
 .portfolio-section {
   background: #f6f4ef;
@@ -1843,34 +1874,4 @@ header.site-header .nav-cta-btn:hover {
 #planYourOwnModal #plannerTypes [aria-pressed="true"] {
   background: #d4af37 !important;
   color: #111111 !important;
-}
-
-.pricing-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: none;
-  align-items: center;
-  justify-content: center;
-}
-
-.pricing-modal.is-open {
-  display: flex;
-}
-
-.pricing-modal__backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-}
-
-.pricing-modal__dialog {
-  position: relative;
-  z-index: 1;
-  background: #fff;
-  color: #111;
-  padding: 1.5rem;
-  border-radius: 12px;
-  max-width: 520px;
-  width: calc(100% - 2rem);
 }
