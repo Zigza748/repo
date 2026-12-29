@@ -400,12 +400,13 @@ document.addEventListener("DOMContentLoaded", () => {
     syncScrollLock();
   }
 
-  function closePricingModal() {
-    if (!pricingModal) return;
-    pricingModal.hidden = true;
-    pricingModal.style.display = "none";
-    syncScrollLock();
-  }
+ function closePricingModal() {
+  if (!pricingModal) return;
+  pricingModal.hidden = true;
+  pricingModal.classList.remove("is-open", "open", "active");
+  pricingModal.style.display = "";
+  syncScrollLock();
+}
 
   function openConsultWithService(serviceName) {
     if (!consultModal) return;
@@ -421,8 +422,10 @@ document.addEventListener("DOMContentLoaded", () => {
     syncScrollLock();
   }
 
-  document.addEventListener("click", (e) => {
-    const serviceLink = e.target.closest(".creative-service-link");
+   document.addEventListener("click", (e) => {
+    const serviceLink = e.target.closest(
+      ".creative-service-link, .service-service-link, [data-service]"
+    );
     if (serviceLink) {
       const key = serviceLink.dataset.service || "";
       if (!SERVICE_PACKAGES[key] || !pricingModal) return;
@@ -431,7 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (closePricingBtn && e.target.closest("#closePricingModal")) {
+    if (e.target.closest("#closePricingModal")) {
       closePricingModal();
       return;
     }
@@ -441,20 +444,18 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (requestFromPricingBtn && e.target.closest("#requestFromPricingBtn")) {
+    const requestBtn = e.target.closest("#requestFromPricingBtn");
+    if (requestBtn) {
       e.preventDefault();
-      const selected = activeServiceName;
+      const selected = typeof activeServiceName === "string" ? activeServiceName : "";
       closePricingModal();
-      openConsultWithService(selected);
+      if (typeof openConsultWithService === "function") {
+        openConsultWithService(selected);
+      }
     }
   });
+ });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && pricingModal && !pricingModal.hidden) {
-      closePricingModal();
-    }
-  });
-});
 
 const EVENT_PACKAGES = {
   "Weddings": {
