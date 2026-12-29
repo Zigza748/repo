@@ -1079,6 +1079,7 @@ header.site-header .nav-cta-btn:hover {
   display: none;
   align-items: center;
   justify-content: center;
+  padding: 1rem;
 }
 
 .pricing-modal.is-open {
@@ -1088,26 +1089,105 @@ header.site-header .nav-cta-btn:hover {
 .pricing-modal__backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(15, 23, 18, 0.65);
+  backdrop-filter: blur(4px);
 }
 
 .pricing-modal__dialog {
   position: relative;
   z-index: 10;
-  background: #fff;
-  color: #111;
-  padding: 1.5rem;
-  border-radius: 12px;
-  max-width: 520px;
-  width: calc(100% - 2rem);
+  background: #faf8f3;
+  color: #1f2421;
+  padding: 2.25rem 2rem 2rem;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(31, 36, 33, 0.08);
+  box-sizing: border-box;
 }
 
 .pricing-modal__close {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  cursor: pointer;
+  top: 1rem;
+  right: 1rem;
   z-index: 11;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(31, 36, 33, 0.15);
+  background: #ece8de;
+  color: #1f2421;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.pricing-modal__close:hover {
+  background: #e0dacd;
+  transform: scale(1.05);
+}
+
+#pricingModalTitle {
+  margin: 0 2rem 1.25rem 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  line-height: 1.2;
+  color: #1b241f;
+}
+
+#pricingModalTiers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.pricing-tier {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: #ffffff;
+  border: 1px solid rgba(31, 36, 33, 0.1);
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.pricing-tier strong {
+  color: #1f4d3b;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#pricingModalNote {
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+  color: #5c635e;
+  line-height: 1.4;
+}
+
+#requestFromPricingBtn {
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  background: #234f3c;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#requestFromPricingBtn:hover {
+  background: #1a3d2e;
 }
 
 
