@@ -426,13 +426,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const serviceLink = e.target.closest(
       ".creative-service-link, .service-service-link, [data-service]"
     );
-    if (serviceLink) {
-      const key = serviceLink.dataset.service || "";
+        if (serviceLink) {
+      const rawKey = (serviceLink.dataset.service || "").trim();
+      const normalizedKey = rawKey
+        .toLowerCase()
+        .replace(/[^a-z0-9]+(.)/g, (_, chr) => chr.toUpperCase());
+      const key = SERVICE_PACKAGES[rawKey] ? rawKey : normalizedKey;
+
       if (!SERVICE_PACKAGES[key] || !pricingModal) return;
       e.preventDefault();
       openPricingModal(key);
       return;
     }
+
 
     if (e.target.closest("#closePricingModal")) {
       closePricingModal();
