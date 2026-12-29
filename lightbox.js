@@ -569,6 +569,21 @@ document.addEventListener("click", (e) => {
     }
     return;
   }
+    const plannerCta = e.target.closest("#plannerContinueBtn");
+  if (plannerCta) {
+    const plannerModal = document.getElementById("planYourOwnModal");
+    const consultModal = document.getElementById("consultationModal");
+    if (plannerModal) {
+      plannerModal.classList.remove("is-open");
+      plannerModal.hidden = true;
+    }
+    if (consultModal) {
+      consultModal.hidden = false;
+      consultModal.classList.add("is-open", "open", "active");
+    }
+    return;
+  }
+
 
 
   const typeBtn = e.target.closest("[data-planner-type]");
